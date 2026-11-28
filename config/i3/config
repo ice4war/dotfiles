@@ -265,29 +265,29 @@ bindsym $modkey+r mode "resize"
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
-bar {
-    status_command i3status
-    mode dock
-    position top
-    strip_workspace_numbers yes
-    font pango: Cascadia Code Nerd Font Regular 9
-    separator_symbol "|"
-
-    colors {
-        #Where      #Color
-        background  $xbackground
-        statusline  #3Acc33
-
-        #Where              #Border         #Background     #Text
-        focused_workspace   $xbackground    #32bdcd       $xbackground
-        urgent_workspace    $xbackground    $xcolor9        $xbackground
-        urgent_workspace    $xbackground    $xcolor1        $xbackground
-        inactive_workspace  $xbackground    $xcolor0        $xforeground
-    }
-}
+#bar {
+#    status_command i3status
+#    mode dock
+#    position top
+#    strip_workspace_numbers yes
+#    font pango: Cascadia Code Nerd Font Regular 9
+#    separator_symbol "|"
+#
+#    colors {
+#        #Where      #Color
+#        background  $xbackground
+#        statusline  #3Acc33
+#
+#        #Where              #Border         #Background     #Text
+#        focused_workspace   $xbackground    #32bdcd       $xbackground
+#        urgent_workspace    $xbackground    $xcolor9        $xbackground
+#        urgent_workspace    $xbackground    $xcolor1        $xbackground
+#        inactive_workspace  $xbackground    $xcolor0        $xforeground
+#    }
+#}
 
 # Toggle bar
-bindsym $modkey+m bar mode toggle
+#bindsym $modkey+m bar mode toggle
 
 # Back and forth when pressing the same workspace keybind
 workspace_auto_back_and_forth yes
@@ -337,6 +337,7 @@ for_window [class="[.]*"] floating enable
 for_window [class="Alacritty"] floating disable
 #for_window [class="URxvt"] floating enable sticky enable
 for_window [class="Firefox"] move container to workspace $ws2
+for_window [class="Chromium"] move container to workspace $ws2
 
 # i3-gaps configuration
 gaps inner 5
@@ -382,10 +383,6 @@ mode "$mode_gaps_outer" {
 
 ######################################################################
 exec_always --no-startup-id pkill feh dunst picom nm-applet
-exec_always --no-startup-id pkill volumeicon
 exec_always --no-startup-id feh --bg-fill ~/.config/i3/spaceman.png
-exec_always --no-startup-id picom -b
 exec_always --no-startup-id dunst
-exec_always --no-startup-id volumeicon &
-exec_always --no-startup-id nm-applet &
-
+exec_always --no-startup-id ~/.config/polybar/launch.sh
